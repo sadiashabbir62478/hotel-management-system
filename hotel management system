@@ -1,0 +1,211 @@
+package hotelmanagementsystem;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class HotelManagementSystem extends JFrame implements ActionListener {
+    CardLayout card;
+    JPanel mainPanel;
+
+    JTextField userField, roomGuestField, roomNumberField, custNameField, custPhoneField, amountField, staffNameField, staffRoleField;
+    JPasswordField passField;
+
+    public HotelManagementSystem() {
+        setTitle("Hotel Management System");
+        setSize(600, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        card = new CardLayout();
+        mainPanel = new JPanel(card);
+
+       
+        mainPanel.add(welcomePage(), "Welcome");
+        mainPanel.add(loginPage(), "Login");
+        mainPanel.add(dashboardPage(), "Dashboard");
+        mainPanel.add(bookRoomForm(), "BookRoom");
+        mainPanel.add(customerInfoForm(), "CustomerInfo");
+        mainPanel.add(paymentForm(), "Payment");
+        mainPanel.add(staffInfoForm(), "StaffInfo");
+        mainPanel.add(viewBookingForm(), "ViewBooking");
+
+        add(mainPanel);
+        card.show(mainPanel, "Welcome");
+        setVisible(true);
+    }
+
+    
+    private JPanel welcomePage() {
+        JPanel panel = new JPanel(new BorderLayout());
+        JLabel label = new JLabel("Welcome to Hotel Management System", JLabel.CENTER);
+        label.setFont(new Font("Arial", Font.BOLD, 20));
+        JButton next = new JButton("Go to Login");
+        next.addActionListener(e -> card.show(mainPanel, "Login"));
+        panel.add(label, BorderLayout.CENTER);
+        panel.add(next, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    
+    private JPanel loginPage() {
+        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
+        userField = new JTextField();
+        passField = new JPasswordField();
+        JButton login = new JButton("Login");
+        login.addActionListener(this);
+
+        panel.add(new JLabel("Username:"));
+        panel.add(userField);
+        panel.add(new JLabel("Password:"));
+        panel.add(passField);
+        panel.add(new JLabel());
+        panel.add(login);
+        return panel;
+    }
+
+   
+    private JPanel dashboardPage() {
+        JPanel panel = new JPanel(new GridLayout(5, 1, 10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(30, 100, 30, 100));
+        JLabel title = new JLabel("Hotel Dashboard", JLabel.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        JButton bookRoom = new JButton("Book Room");
+        JButton customerInfo = new JButton("Customer Info");
+        JButton payment = new JButton("Payment");
+        JButton staffInfo = new JButton("Staff Info");
+        JButton viewBooking = new JButton("View Bookings");
+
+        bookRoom.addActionListener(e -> card.show(mainPanel, "BookRoom"));
+        customerInfo.addActionListener(e -> card.show(mainPanel, "CustomerInfo"));
+        payment.addActionListener(e -> card.show(mainPanel, "Payment"));
+        staffInfo.addActionListener(e -> card.show(mainPanel, "StaffInfo"));
+        viewBooking.addActionListener(e -> card.show(mainPanel, "ViewBooking"));
+
+        panel.add(title);
+        panel.add(bookRoom);
+        panel.add(customerInfo);
+        panel.add(payment);
+        panel.add(staffInfo);
+        panel.add(viewBooking);
+        return panel;
+    }
+
+  
+    private JPanel bookRoomForm() {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
+        roomGuestField = new JTextField();
+        roomNumberField = new JTextField();
+        JButton submit = new JButton("Book");
+        submit.addActionListener(e -> {
+            
+        	 JOptionPane.showMessageDialog(this, "Payment of ₹" + amountField.getText() + " successful.");
+            card.show(mainPanel, "Dashboard");
+        });
+        JButton back = new JButton("Back");
+        back.addActionListener(e -> card.show(mainPanel, "Dashboard"));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(40, 100, 40, 100));
+        panel.add(new JLabel("Guest Name:"));
+        panel.add(roomGuestField);
+        panel.add(new JLabel("Room Number:"));
+        panel.add(roomNumberField);
+        panel.add(submit);
+        panel.add(back);
+        return panel;
+    }
+
+   
+    private JPanel customerInfoForm() {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
+        custNameField = new JTextField();
+        custPhoneField = new JTextField();
+        JButton save = new JButton("Save Info");
+        save.addActionListener(e -> {
+            JOptionPane.showMessageDialog(this, "Customer Info Saved");
+            card.show(mainPanel, "Dashboard");
+        });
+        JButton back = new JButton("Back");
+        back.addActionListener(e -> card.show(mainPanel, "Dashboard"));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(40, 100, 40, 100));
+        panel.add(new JLabel("Customer Name:"));
+        panel.add(custNameField);
+        panel.add(new JLabel("Phone Number:"));
+        panel.add(custPhoneField);
+        panel.add(save);
+        panel.add(back);
+        return panel;
+    }
+
+   
+    private JPanel paymentForm() {
+        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));
+        amountField = new JTextField();
+        JButton pay = new JButton("Make Payment");
+        pay.addActionListener(e -> {
+            JOptionPane.showMessageDialog(this, "Payment of ₹" + amountField.getText() + " successful.");
+            card.show(mainPanel, "Dashboard");
+        });
+        JButton back = new JButton("Back");
+        back.addActionListener(e -> card.show(mainPanel, "Dashboard"));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
+        panel.add(new JLabel("Amount (₹):"));
+        panel.add(amountField);
+        panel.add(pay);
+        panel.add(back);
+        return panel;
+    }
+
+   
+    private JPanel staffInfoForm() {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
+        staffNameField = new JTextField();
+        staffRoleField = new JTextField();
+        JButton add = new JButton("Add Staff");
+        add.addActionListener(e -> {
+            JOptionPane.showMessageDialog(this, "Staff Added: " + staffNameField.getText());
+            card.show(mainPanel, "Dashboard");
+        });
+        JButton back = new JButton("Back");
+        back.addActionListener(e -> card.show(mainPanel, "Dashboard"));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(40, 100, 40, 100));
+        panel.add(new JLabel("Staff Name:"));
+        panel.add(staffNameField);
+        panel.add(new JLabel("Role:"));
+        panel.add(staffRoleField);
+        panel.add(add);
+        panel.add(back);
+        return panel;
+    }
+    
+    private JPanel viewBookingForm() {
+        JPanel panel = new JPanel(new BorderLayout());
+        JTextArea area = new JTextArea("Sample Bookings:\n\n1. John - Room 101\n2. Alice - Room 202");
+        area.setEditable(false);
+        JButton back = new JButton("Back");
+        back.addActionListener(e -> card.show(mainPanel, "Dashboard"));
+        panel.add(new JScrollPane(area), BorderLayout.CENTER);
+        panel.add(back, BorderLayout.SOUTH);
+        return panel;
+    }
+
+ 
+    public void actionPerformed(ActionEvent e) {
+        String user = userField.getText();
+        String pass = new String(passField.getPassword());
+        if (user.equals("admin") && pass.equals("123")) {
+            card.show(mainPanel, "Dashboard");
+        } else {
+            JOptionPane.showMessageDialog(this, "Invalid login");
+        }
+    }
+
+    public static void main(String[] args) {
+        new HotelManagementSystem();
+    }
+}
